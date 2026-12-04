@@ -15,10 +15,10 @@ $$
 The fixed normalization keeps the weights in [0, 1]. For a fully labelled training crop with `N` pixels and pixel cross-entropy `ell_i`, the decoder objective is
 
 $$
-L_{decode} = \frac{1}{N}\sum_i (1 + 10E_i)\ell_i.
+L_{\mathrm{decode}} = \frac{1}{N}\sum_{i=1}^{N} (1 + \lambda E_i)\ell_i.
 $$
 
-The decoder combines cross-entropy with weight 1 and an additional Sobel-weighted term with weight 10. The auxiliary FCN head uses cross-entropy with weight 0.4. [`sobel_image_training.py`](src/research_extensions/sobel_image_training.py) passes the aligned image to the loss without adding trainable parameters. Replicate padding is used for the Sobel convolution, and ignored-label neighbourhoods receive zero additional edge weight.
+The coefficient $\lambda$ controls the contribution of the Sobel-weighted cross-entropy term and is set in [`configs/ours.py`](configs/ours.py). The auxiliary FCN head uses cross-entropy with weight 0.4. [`sobel_image_training.py`](src/research_extensions/sobel_image_training.py) passes the aligned image to the loss without adding trainable parameters. Replicate padding is used for the Sobel convolution, and ignored-label neighbourhoods receive zero additional edge weight.
 
 ### Sliding-window detection
 
