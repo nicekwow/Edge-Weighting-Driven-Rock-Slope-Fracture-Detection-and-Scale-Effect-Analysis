@@ -1,4 +1,4 @@
-# Edge-Weighting-Driven Rock Slope Fracture Detection and Scale Effect Analysis
+# **Quantifying and Mitigating Observational Scale Effects in Edge-Aware Rock Slope Fracture Segmentation**
 
 Grad+U-Net segments visible rock-slope fractures using a U-Net backbone, a pyramid pooling head, and Sobel edge-weighted cross-entropy. This repository provides the training dataset, model configurations, MMSegmentation source, and code for training and sliding-window detection.
 
